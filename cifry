@@ -23,35 +23,27 @@ int main() {
     
     int sucet_cifier = 0;
     int cislo_sucet = cislo;
-
-    for (int j = dlzka; j > 0; j--) {
-        
-        int cifra = cislo % 10;
-        sucet_cifier = sucet_cifier + cifra;
-        cislo = cislo / 10;
-    }
-
-    printf("sucet cifier je %d", sucet_cifier);
-
-
-    int cislokz = cislo;
     int sucet_kladne = 0;
     int sucet_zaporne = 0;
 
     for (int j = dlzka; j > 0; j--) {
         
-        int cifrakz = cislo % 10;
+        int cifra = cislo % 10;
+        sucet_cifier = sucet_cifier + cifra;
 
-        if (cifrakz % 2 = 0){
+        if (cifra % 2 == 0){
 
-            sucet_kladne = sucet_kladne + cifrakz
+            sucet_kladne = sucet_kladne + cifra;
+
+            }
+        else { sucet_zaporne= sucet_zaporne + cifra;
         }
-        else { sucet_zaporne= sucet_zaporne + cifrakz}
-    
+
         cislo = cislo / 10;
     }
 
-
-    printf("sucet kladncifier je %d", sucet_cifier);
+    printf("sucet cifier je %d \n", sucet_cifier);
+    printf("sucet kladncifier je %d \n", sucet_kladne);
+    printf("sucet zaporne cifier je %d \n", sucet_zaporne);
 
 }
