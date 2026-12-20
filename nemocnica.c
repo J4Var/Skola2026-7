@@ -7,6 +7,16 @@ typedef struct {
     int diagnoza;
 } Pacient;
 
+int porovnaj_diagnozu(const void *a, const void *b) {
+    const Pacient *p1 = (const Pacient *)a;
+    const Pacient *p2 = (const Pacient *)b;
+
+    if (p1->diagnoza > p2->diagnoza) return -1;
+    if (p1->diagnoza < p2->diagnoza) return 1;
+    return 0;
+}
+
+
 int main(void) {
     int pocet = 0;
     int kapacita = 10;
@@ -42,6 +52,9 @@ int main(void) {
         scanf("%d", &pokracovanie);
     }
 
+    qsort(polePacientov, (size_t)pocet, sizeof(Pacient), porovnaj_diagnozu);
+
+    printf("\nPacienti zoradeni podla diagnozy:\n");
     for (int i = 0; i < pocet; i++) {
         printf("Pacient ID: %d, Meno: %s, Diagnoza: %d\n",
                polePacientov[i].id,
